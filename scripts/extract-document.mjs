@@ -11,6 +11,10 @@ try{
  }else if(process.argv[2]==='docx'){
   const result=await mammoth.extractRawText({buffer});const text=result.value;
   parts=Array.from({length:Math.ceil(text.length/6000)},(_,i)=>({location:`Фрагмент ${i+1}`,text:text.slice(i*6000,(i+1)*6000)}));
+ }else if(process.argv[2]==='xlsx'){
+  const {readTemplate}=await import('./read-template.mjs');
+  const text=JSON.stringify(await readTemplate(buffer));
+  parts=Array.from({length:Math.ceil(text.length/6000)},(_,i)=>({location:'Шаблон 1.0 · '+(i+1),text:text.slice(i*6000,(i+1)*6000)}));
  }else throw Error();
  if(!parts.length||parts.reduce((n,p)=>n+p.text.length,0)>100000||parts.some(p=>p.text.length>12000))throw Error();
  process.stdout.write(JSON.stringify(parts));

@@ -14,7 +14,7 @@ export const inputSchema = z.object({
 });
 export type ProjectInput=z.infer<typeof inputSchema>;
 export type Rect={x:number;y:number;w:number;h:number;kind:'plot'|'road'|'green'|'social';label:string};
-export function assess(d:ProjectInput){
+export function assess(d:Pick<ProjectInput,'g0'|'blockers'|'surveys'>){
  const missing=g0Labels.filter((_,i)=>!d.g0[i].confirmed||!d.g0[i].source.trim());
  const blocked=Object.entries(d.blockers).filter(([,v])=>v).map(([k])=>({boundary:'Границы не идентифицированы',authority:'Спорные полномочия',access:'Доступ не подтверждён',restriction:'Ограничение исключает продукт'}[k]!));
  const unknown=Object.entries(d.surveys).filter(([,v])=>!v).map(([k])=>({topography:'Топография',geology:'Геология',hydrology:'Гидрогеология',utilities:'Условия подключения'}[k]!));

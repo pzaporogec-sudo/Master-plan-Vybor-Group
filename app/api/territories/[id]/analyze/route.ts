@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import {METHOD} from '@/lib/affordable/profile';
 import {db} from '@/lib/db';
 import {body,localRequest,user} from '@/lib/auth';
 import {dataFailure} from '@/lib/data-errors';
@@ -21,8 +22,8 @@ export async function POST(req:Request,ctx:{params:Promise<{id:string}>}){let ru
   const sources=t.sources.filter(s=>data.data.sourceIds.includes(s.id));if(sources.length!==new Set(data.data.sourceIds).size)throw Error('INPUT');
   const evidence=sources.map(s=>({id:s.id,name:s.name,origin:s.origin,segments:JSON.parse(s.segments)}));
   if(evidence.reduce((n,s)=>n+s.segments.reduce((a:number,p:{text:string})=>a+p.text.length,0),0)>100000)throw Error('TEXT_LIMIT');
-  const run=await tx.dataAnalysis.create({data:{territoryId:id,revision:t.revision,sourceIds:JSON.stringify(sources.map(s=>s.id)),actorId:actor.id,model:modelName()}});return {run,evidence};
+  const run=await tx.dataAnalysis.create({data:{territoryId:id,revision:t.revision,sourceIds:JSON.stringify(sources.map(s=>s.id)),actorId:actor.id,model:modelName()}});return {run,evidence,method:t.methodology===METHOD};
  });runId=snapshot.run.id;
- const result=await analyzeSources(snapshot.evidence,async fields=>{await db.dataAnalysis.update({where:{id:runId},data:fields});});
+ const result=await analyzeSources(snapshot.evidence,async fields=>{await db.dataAnalysis.update({where:{id:runId},data:fields});},snapshot.method);
  await db.dataAnalysis.update({where:{id:runId},data:{status:'completed',result:JSON.stringify(result)}});return Response.json({id:runId});
 }catch(e){if(runId)await db.dataAnalysis.update({where:{id:runId},data:{status:'failed',error:e instanceof Error?e.message:'AI_FAILED'}});return dataFailure(e);}}

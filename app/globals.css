@@ -7,3 +7,9 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 .data-workspace{max-width:1050px;margin:auto;padding:24px;overflow-wrap:anywhere}.data-workspace>.panel{margin:24px 0}.data-workspace h1{font-size:clamp(26px,5vw,42px)}.data-workspace label{display:block;margin:16px 0}.source-card{padding:20px 0;border-top:1px solid #d4dce8}.source-choice{display:flex!important;align-items:flex-start;gap:12px}.source-choice input{width:24px!important;height:24px;flex-shrink:0}.source-text{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-height:400px;overflow:auto;background:#f5f7fc;padding:16px}.hash{font-family:monospace;font-size:12px;word-break:break-all}.data-workspace blockquote{border-left:3px solid #155eef;margin:16px 0;padding:4px 16px;background:#f5f7fc}.data-workspace h4{font-size:18px;margin-top:24px}.data-workspace input[type=file]{max-width:100%}@media(max-width:600px){.data-workspace{padding:16px}.data-workspace .button{width:100%}}
+
+.data-workspace .method-entry{border-left:5px solid var(--primary)}
+.data-workspace .method-entry .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.data-workspace .method-entry .button{white-space:normal}
+.data-workspace .panel>p{margin:10px 0}
+.data-workspace .panel label>select,.data-workspace>label>select{display:block;width:100%;margin-top:6px}

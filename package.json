@@ -9,10 +9,13 @@
     "db:setup": "node scripts/init-db.mjs && prisma db push && node --import tsx prisma/seed.ts",
     "test": "node --import tsx --test tests/*.test.ts",
     "test:e2e": "node --import tsx tests/e2e.ts",
-    "test:data-e2e": "node --import tsx tests/data-e2e.ts"
+    "test:data-e2e": "node --import tsx tests/data-e2e.ts",
+    "test:method-e2e": "node --import tsx tests/method-e2e.ts"
   },
   "dependencies": {
     "@prisma/client": "6.19.0",
+    "@xmldom/xmldom": "0.8.15",
+    "jszip": "3.10.2",
     "lucide-react": "^0.468.0",
     "mammoth": "^1.13.0",
     "next": "^16.0.0",

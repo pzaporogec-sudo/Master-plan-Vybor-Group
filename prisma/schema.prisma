@@ -64,6 +64,32 @@ model Territory {
  createdAt DateTime @default(now())
  sources SourceDocument[]
  analyses DataAnalysis[]
+ methodology String?
+ planVersion Int @default(0)
+ plans TerritoryPlan[]
+}
+model TerritoryPlan {
+ id String @id @default(cuid())
+ territoryId String
+ territory Territory @relation(fields: [territoryId], references: [id])
+ revision Int
+ version Int
+ methodology String
+ authorId String
+ inputs String
+ report String?
+ createdAt DateTime @default(now())
+ review PlanReview?
+ @@unique([territoryId,version])
+}
+model PlanReview {
+ id String @id @default(cuid())
+ planId String @unique
+ plan TerritoryPlan @relation(fields: [planId],references: [id])
+ reviewerId String
+ decision String
+ comment String
+ createdAt DateTime @default(now())
 }
 model SourceDocument {
  id String @id @default(cuid())

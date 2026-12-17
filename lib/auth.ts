@@ -15,11 +15,11 @@ export async function user(){
  const session=await db.session.findUnique({where:{id:hash(token)},include:{user:true}});
  return session&&session.expiresAt>new Date()?session.user:null;
 }
-export async function body(req:Request){
- if(Number(req.headers.get('content-length')??0)>32000)throw new Error('BODY_SIZE');
+export async function body(req:Request,limit=32000){
+ if(Number(req.headers.get('content-length')??0)>limit)throw new Error('BODY_SIZE');
  const reader=req.body?.getReader();if(!reader)throw new Error('INVALID_JSON');
  let size=0;const chunks:Uint8Array[]=[];
- while(true){const part=await reader.read();if(part.done)break;size+=part.value.byteLength;if(size>32000){await reader.cancel();throw new Error('BODY_SIZE');}chunks.push(part.value);}
+ while(true){const part=await reader.read();if(part.done)break;size+=part.value.byteLength;if(size>limit){await reader.cancel();throw new Error('BODY_SIZE');}chunks.push(part.value);}
  const text=Buffer.concat(chunks).toString('utf8');
  try{return JSON.parse(text);}catch{throw new Error('INVALID_JSON');}
 }
