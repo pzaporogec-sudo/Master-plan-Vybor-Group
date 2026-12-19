@@ -150,3 +150,18 @@ test('family affordability and measured network lengths never inflate land incom
   d.scenario = 'I + А';
   assert.deepEqual(evaluate(d, true).lengths, [null, null, null]);
 });
+
+test('геометрия кварталов и замена покрытия входят в задания агентов и Делику', () => {
+  const result = evaluate(example(), true);
+  for (const [id, rules] of Object.entries({
+    PLAN: ['прямоугольные участки', 'без изгибов', 'параллельны', 'тыловую линию'],
+    GEO: ['по координатам', 'геометрия не проверена'],
+    AUDIT: ['номера и причины отклонений'],
+    ENGINEERING: ['замену покрытия', 'без перекрытий'],
+  })) {
+    const row = result.agents.find((a) => a.id === id);
+    assert.ok(row);
+    for (const rule of rules) assert.ok(row.task.includes(rule));
+    assert.ok(methodInstructions.includes(row.task));
+  }
+});
